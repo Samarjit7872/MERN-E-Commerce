@@ -15,7 +15,7 @@ import { Button } from "../ui/button"
 import { useDispatch, useSelector } from "react-redux"
 import { shoppingViewHeaderMenuItems } from "@/config"
 import { LogOut, HousePlug, Menu, UserCog, ShoppingCart  } from "lucide-react"
-import { logoutUser } from "@/store/auth-slice"
+import { logoutUser, resetTokenAndCredentials } from "@/store/auth-slice"
 import UserCartWrapper from "./Cart-wrapper";
 import { fetchCartItems } from "@/store/shop/cart-slice";
 import { Label } from "@radix-ui/react-label";
@@ -64,7 +64,11 @@ function HeaderRightContent (){
 
 
     function handleLogout(){
-        dispatch(logoutUser())
+      dispatch(resetTokenAndCredentials())
+      sessionStorage.clear();
+      navigate('/auth/login') 
+      
+      // dispatch(logoutUser())
 
     }
 

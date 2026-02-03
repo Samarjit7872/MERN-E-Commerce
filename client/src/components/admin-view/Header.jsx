@@ -2,14 +2,22 @@ import { Menu, LogOut } from "lucide-react";
 import { Button } from "../ui/button";
 import { useDispatch } from "react-redux";
 import { logoutUser } from "@/store/auth-slice";
+import { useNavigate } from "react-router-dom";
 
 
 function AdminHeader({ setOpen }) {
   
   const dispatch =useDispatch();
+  const navigate = useNavigate();
 
   function handleLogout(){
-    dispatch(logoutUser())
+    // dispatch(logoutUser())
+      dispatch(resetTokenAndCredentials())
+          sessionStorage.clear();
+          navigate('/auth/login') 
+
+
+
   }
 
 
