@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
@@ -64,9 +58,9 @@ export const checkAuth = createAsyncThunk(
           'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
         },
       });
-      return response.data; // { success, user }
+      return response.data; 
     } catch (err) {
-      // Treat 401 as "not logged in", NOT as a crash
+    
       if (err.response?.status === 401) {
         return rejectWithValue({
           success: false,

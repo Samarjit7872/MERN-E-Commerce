@@ -6,7 +6,7 @@ import { Navigate, useLocation } from "react-router-dom";
 function CheckAuth({ isAuthenticated, user, children }) {
   const location = useLocation();
 
-  // Allow PayPal callback + success pages without blocking
+ 
   const paypalAllowed =
     location.pathname.startsWith("/shop/paypal-return") ||
     location.pathname.startsWith("/shop/payment-success");

@@ -5,7 +5,7 @@ import axios from "axios";
 const initialState= {
     isLoading : false,
     addressList: [],
-   // address :[]
+   
 }
 
 export const addNewAddress= createAsyncThunk('/address/addNewAddress',async(formData)=>{

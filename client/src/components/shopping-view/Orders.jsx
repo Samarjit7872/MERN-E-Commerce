@@ -19,7 +19,7 @@ function ShoppingOrders() {
 const [openDetailsDialog,setOpenDetailsDialog]=useState(false)
  const dispatch = useDispatch()
  const {user} = useSelector (state=>state.auth)
-//  const {orderList} = useSelector ((state)=>state.shopOrder)
+
 
 const { orderList = [], orderDetails = null } =
   useSelector((state) => state.shopOrder || {});
@@ -32,9 +32,7 @@ function handleFetchOrderDetails(getId) {
     
 }
 
-//  useEffect(()=>{
-//     dispatch(getAllOrdersByUserId(user?.id))
-//  },[dispatch])
+
  
 
 useEffect(() => {
@@ -44,7 +42,7 @@ useEffect(() => {
 }, [dispatch, user?.id]);
 
 
- // console.log(orderList,"orderList");
+
 
 
 

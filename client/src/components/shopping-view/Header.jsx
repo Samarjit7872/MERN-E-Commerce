@@ -89,9 +89,7 @@ cartItems={cartItems && cartItems.items && cartItems.items.length >0 ? cartItems
 
 <DropdownMenu>
     <DropdownMenuTrigger asChild>
-        {/* <Avatar className=" bg-gray-300 text-pink font-extrabold">
-        {user?.userName[0].toUpperCase()}
-        </Avatar> */}
+       
         <button type="button">
     <Avatar className=" h-6 w-6 bg-pink-500 text-white font-extrabold">
       {user?.userName[0].toUpperCase()}

@@ -64,7 +64,6 @@ const addProduct =async(req,res)=>{
 
 
 
-// fetch all product
 
 const fetchAllProducts = async(req,res)=>{
     try {
@@ -88,7 +87,6 @@ const fetchAllProducts = async(req,res)=>{
 
 
 
-// edit a product
 
 
 const editProduct = async(req,res)=>{
@@ -131,7 +129,7 @@ const editProduct = async(req,res)=>{
     
 }
 
-// delete a product
+
 
 const deleteProduct = async(req,res)=>{
 

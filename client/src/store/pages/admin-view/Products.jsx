@@ -102,18 +102,7 @@ function isFormValid() {
     (value) => value !== "" && value !== null
   );
 }
-// function isFormValid() {
-//   return (
-//     formData.title !== "" &&
-//     formData.description !== "" &&
-//     formData.category !== "" &&
-//     formData.brand !== "" &&
-//     formData.price !== "" &&
-//     formData.salePrice !== "" &&
-//     formData.totalStock !== "" &&
-//     uploadedImageURL !== ""
-//   );
-// }
+
 
 
 useEffect(()=>{
@@ -129,18 +118,7 @@ return (
 <div className="mb-5 w-full flex justify-end ">
 
 <Button  onClick={()=> setOpenCreateProductsDialog(true)}  className="bg-blue-500 text-white">Add New Product </Button>
-{/* <Button 
-  onClick={() => {
-    setOpenCreateProductsDialog(true);
-    setCurrentEditedId(null);           // Important: Always reset!
-    setFormData(initialFormData);       // Reset form to blank
-    setImageFile(null);                 // Reset image
-    setUploadedImageURL("");            // Reset uploaded image url
-  }}  
-  className="bg-blue-500 text-white"
->
-  Add New Product 
-</Button> */}
+
 
       
       

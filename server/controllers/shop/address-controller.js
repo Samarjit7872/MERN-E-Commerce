@@ -15,7 +15,7 @@ const addAddress = async(req,res)=>{
         userId,address,city,pincode,notes,phone
     })
     await newlyCreatedAddress.save();
-    const allAddresses = await Address.find({ userId }); // NEW LINE!
+    const allAddresses = await Address.find({ userId }); 
 res.status(201).json({
   success: true,
   data: allAddresses
@@ -57,42 +57,7 @@ const fetchAllAddress = async(req,res)=>{
 }
 
 
-// const editAddress = async(req,res)=>{
-//     try{
-//    const {userId,addressId}=req.body;
-//    const {formData } = req.body;
 
-//   if (!userId || !addressId ){
-//     return res.status(400).json({
-//         success: false,
-//         message: 'User and address id is required!'
-//     })
-
-//     const address = await Address.findOneAndUpdate({
-//         _id: addressId,userId
-//     },formData,
-//     {new:true}
-// )
-// if(!address){
-//     return res.status(404).json({
-//         success : false,
-//         message: 'Address not found' 
-//     })
-// }
-// res.status(200).json({
-//     success : true,
-//     data : address
-// })
-
-//   }
-// }catch(e){
-//         console.log(e)
-//         res.status(500).json({
-//             success :'false',
-//             message :'Error'
-//         })
-//     }
-// }
 
 const editAddress = async(req, res) => {
   try {
@@ -151,7 +116,7 @@ if(!address){
     message: 'Address not found' 
   });
 }
-// After deletion, fetch all addresses and return them:
+
 const allAddresses = await Address.find({ userId });
 res.status(200).json({
   success: true,

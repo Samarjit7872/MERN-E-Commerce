@@ -15,9 +15,9 @@ export const addReview = createAsyncThunk(
         `${import.meta.env.VITE_API_URL}/api/shop/review/add`,
         formData
       );
-      return response.data; // { success: true, data: newReview }
+      return response.data; 
     } catch (err) {
-      // Forward backend error JSON into payload
+     
       return rejectWithValue(
         err.response?.data || { success: false, message: "Error adding review" }
       );
@@ -32,7 +32,7 @@ export const getReviews = createAsyncThunk(
       const response = await axios.get(
        `${import.meta.env.VITE_API_URL}/api/shop/review/${id}`
       );
-      return response.data; // { success: true, data: reviews }
+      return response.data; 
     } catch (err) {
       return rejectWithValue(
         err.response?.data || { success: false, message: "Error getting reviews" }

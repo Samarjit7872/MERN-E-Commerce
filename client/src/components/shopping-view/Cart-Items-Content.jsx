@@ -96,14 +96,14 @@ function UserCartItemsContent ({cartItem}){
                  disabled ={cartItem?.quantity===1}
                 onClick={()=>handleUpdateQuantity(cartItem,'minus')}>
                 <Minus className="w-4 h-4 "/>
-                 {/* <span className="sr:only ml-11"> remove</span> */}
+              
                 </Button>
 
                 <span className="font-semibold mx-2">{cartItem?.quantity}</span>
                 
                 <Button  className="h-8 w-8 rounded-full bg-gray-900 text-white "variant ="outline" size="icon" onClick={()=>handleUpdateQuantity(cartItem,'plus')}>
                 <Plus className="w-4 h-4 "/>
-                 {/* <span className="sr:only ml-11">Add</span> */}
+                
                 </Button>
             </div>
            </div> 

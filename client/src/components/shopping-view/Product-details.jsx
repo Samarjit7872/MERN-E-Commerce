@@ -124,34 +124,7 @@ function handleAddReview() {
 
 
 
- // function handleAddReview() {
-//   dispatch(addReview({
-//     productId: productDetails?._id,
-//     userId: user?.id,
-//     userName: user?.UserName,
-//     reviewMessage: reviewMsg,
-//     reviewValue: rating,
-//   })).then((data) => {
-//     console.log("addReview response:", data);
 
-//     if (data?.payload?.success) {
-//       setRating(0);
-//       setReviewMsg("");
-//       dispatch(getReviews(productDetails?._id));
-//       toast({ title: "Review added successfully" });
-//     } else {
-//       toast({
-//         title: "Failed to add review",
-//         variant: "destructive",
-//       });
-//     }
-//   });
-// }
-
-
-//  useEffect(()=>{
-//     if (productDetails !== null ) dispatch(getReviews(productDetails?._id))
-//  },[productDetails])
 
 useEffect(() => {
   if (productDetails?._id) {

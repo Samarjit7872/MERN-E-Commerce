@@ -2,25 +2,14 @@
 const Product = require('../../models/Product')
 
 const getFilteredProducts =async(req,res)=>{
-    try{
-
-     //const {category ='', brand='', sortBy ="price-lowtohigh"}=req.query
-     //  let filters ={};
-    //   if(category.length){
-    //     filters.category = {$in: category.split(',')}
-    //   }
-
-    //    if(brand.length){
-    //     filters.brand = {$in: brand.split(',')}
-    //   }
-
     
+    
+try{
 
-//------------------------------------------------------------------------------
- const { category = '', brand = '', sortBy = "price-lowtohigh" } = req.query;
+    const { category = '', brand = '', sortBy = "price-lowtohigh" } = req.query;
     let filters = {};
 
-    // Correct filter handling for both arrays and strings
+    
     if (Array.isArray(category) && category.length) {
       filters.category = { $in: category };
     } else if (typeof category === "string" && category.length) {

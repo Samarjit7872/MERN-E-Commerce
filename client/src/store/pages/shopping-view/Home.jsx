@@ -113,7 +113,7 @@ useEffect(()=>{
  return (
   <div className="flex flex-col min-h-screen">
 
-    {/* 🔥 FULL PAGE SLIDER (100vh) */}
+    
     <div className="relative w-full h-[450px] overflow-hidden">
       {featureImageList && featureImageList.length > 0 ? featureImageList.map((slide, index) => (
         <img
@@ -125,7 +125,7 @@ useEffect(()=>{
         />
       )) : null}
 
-      {/* Left Button */}
+    
       <Button
         variant="outline"
         size="icon"
@@ -137,7 +137,6 @@ useEffect(()=>{
         <ChevronLeftIcon className="w-5 h-5" />
       </Button>
 
-      {/* Right Button */}
       <Button
         variant="outline"
         size="icon"
@@ -150,7 +149,7 @@ useEffect(()=>{
       </Button>
     </div>
 
-    {/* 🔵 Shop By Category */}
+
     <section className="py-3 bg-blue-100">
       <div className="container mx-auto bg-blue-100 px-4">
         <h2 className="text-3xl font-bold text-center mb-8">
@@ -176,7 +175,7 @@ useEffect(()=>{
       </div>
     </section>
 
-    {/* 🔴 Shop By Brands */}
+
     <section className="py-3 bg-red-100">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8">Shop By Brands</h2>
@@ -200,7 +199,6 @@ useEffect(()=>{
       </div>
     </section>
 
-    {/* 🟦 Feature Products */}
     <section className="py-3 bg-gray-100">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8">
@@ -222,7 +220,7 @@ useEffect(()=>{
       </div>
     </section>
 
-    {/* Product Details Dialog */}
+  
     <ProductDetailsDialog
       open={openDetailsDialog}
       setOpen={setOpenDetailsDialog}
@@ -231,203 +229,7 @@ useEffect(()=>{
   </div>
 );
 
-//     return (
 
-//           <div className="flex flex-col min-h-screen">
-//           <div className="relative w-full h-[600px] overflow-hidden">
-//           {featureImageList.map((slide, index) => (
-//   <img
-//   src={slide}
-//   key={index}
-//   className={`w-full h-[500px] object-cover transition-opacity duration-1000
-//     ${index === currentSlide ? "opacity-100 block" : "opacity-0 hidden"}`}
-//   alt=""
-// />
-
-// ))}
-
-//           <Button 
-//           variant="outline" 
-//           size="icon"
-//           onClick={()=>setCurrentSlide(prevSlide=>(prevSlide -1 + featureImageList.length)%featureImageList.length)}
-//           className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80"
-//           >
-//             <ChevronLeftIcon className='w-4 h-4'/>
-//           </Button>
-
-//           <Button variant="outline" size="icon" className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80"
-//              onClick={()=>setCurrentSlide(prevSlide=>(prevSlide  + 1 )%featureImageList.length)}
-//              >
-//             <ChevronRightIcon className='w-4 h-4'/>
-//           </Button>
-
-//           <section className="py-3 bg-blue-50">
-//             <div className="container mx-auto bg-blue-100 px-4 ">
-//                 <h2 className="text-3xl font-bold text-center mb-8">
-//                     Shop By Category
-//                 </h2>
-//                 <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4'>
-//                     {
-//                         categoriesWithIcon.map(categoryItem=> 
-//                         <Card onClick={()=>handleNavigateToListingPage(categoryItem,'category')}
-//                             className="cursor-pointer hover:shadow-lg transition-shadow">
-//                                  <CardContent className="flex flex-col items-center justify-center p-6">
-//                                   <categoryItem.icon className="w-12 h-12 mb-4 text-primary"/>
-//                                   <span className='font-bold'>{categoryItem.label}</span>
-
-//                                  </CardContent>
-//                         </Card>)
-//                     }
-//                 </div>
-//             </div>
-//           </section>
-
-//          <section className="py-3 bg-red-100">
-//             <div className="container mx-auto px-4">
-//                 <h2 className="text-3xl font-bold text-center mb-8">
-//                     Shop By Brands
-//                 </h2>
-//                 <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4'>
-//                     {
-//                        brandsWithIcon.map(brandItem=> 
-//                        <Card onClick={()=>handleNavigateToListingPage(brandItem,'brand')}className="cursor-pointer hover:shadow-lg transition-shadow">
-//                                  <CardContent className="flex flex-col items-center justify-center p-6">
-//                                   <brandItem.icon className="w-12 h-12 mb-4 text-primary"/>
-//                                   <span className='font-bold'>{brandItem.label}</span>
-
-//                                  </CardContent>
-//                         </Card>)
-//                     }
-//                 </div>
-//             </div>
-//           </section>
-
-
-//           <section className='py-3 bg-blue-150' >
-//           <div className='container mx-auto px-4'>
-//                <h2 className='text-3xl font-bold text-center mb-8'>
-//            Feature Products
-//             </h2>
-
-//             <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
-//             {
-//                 productList && productList.length > 0 ?
-//                 productList.map((productItem)=>(
-//                     <ShoppingProductTile 
-//                     handleGetProductDetails={handleGetProductDetails}
-//                     product ={productItem}
-//                     handleAddToCart={handleAddToCart}
-
-//                     />
-                    
-//                 )) : null
-//             }
-
-//             </div>
-//           </div>
-          
-
-//           </section>
-//           <ProductDetailsDialog open={openDetailsDialog} setOpen={setOpenDetailsDialog} productDetails={productDetails}/>
-//           </div>
-
-//         </div>
-
-
-// //   <div className="snap-y snap-mandatory h-screen overflow-y-scroll bg-white">
-
-// //     {/* Banner */}
-// //     <section className="snap-start h-screen">
-// //       <div className="relative w-full h-full">
-// //         {featureImageList.map((slide, index) => (
-// //           <img
-// //             src={slide}
-// //             key={index}
-// //             className={`w-full h-full object-cover ${index === currentSlide ? "block" : "hidden"}`}
-// //             alt=""
-// //           />
-// //         ))}
-// //         <Button
-// //           variant="outline"
-// //           size="icon"
-// //           onClick={() => setCurrentSlide(prev => (prev - 1 + featureImageList.length) % featureImageList.length)}
-// //           className="absolute top-1/2 left-4 -translate-y-1/2"
-// //         >
-// //           <ChevronLeftIcon className="w-6 h-6" />
-// //         </Button>
-// //         <Button
-// //           variant="outline"
-// //           size="icon"
-// //           onClick={() => setCurrentSlide(prev => (prev + 1) % featureImageList.length)}
-// //           className="absolute top-1/2 right-4 -translate-y-1/2"
-// //         >
-// //           <ChevronRightIcon className="w-6 h-6" />
-// //         </Button>
-// //       </div>
-// //     </section>
-
-// //     {/* Shop by Category */}
-// //     <section className="snap-start h-screen">
-// //       <h2 className="text-3xl font-bold text-center mb-8">Shop By Category</h2>
-// //       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 px-4">
-// //         {categoriesWithIcon.map(categoryItem =>
-// //           <Card key={categoryItem.id} onClick={() => handleNavigateToListingPage(categoryItem, 'category')}>
-// //             <CardContent className="flex flex-col items-center justify-center p-6">
-// //               <categoryItem.icon className="w-12 h-12 mb-4" />
-// //               <span className='font-bold'>{categoryItem.label}</span>
-// //             </CardContent>
-// //           </Card>
-// //         )}
-// //       </div>
-// //     </section>
-
-// //     {/* Shop by Brand */}
-// //     <section className="snap-start h-screen">
-// //       <h2 className="text-3xl font-bold text-center mb-8">Shop By Brands</h2>
-// //       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 px-4">
-// //         {brandsWithIcon.map(brandItem =>
-// //           <Card key={brandItem.id} onClick={() => handleNavigateToListingPage(brandItem, 'brand')}>
-// //             <CardContent className="flex flex-col items-center justify-center p-6">
-// //               <brandItem.icon className="w-12 h-12 mb-4" />
-// //               <span className='font-bold'>{brandItem.label}</span>
-// //             </CardContent>
-// //           </Card>
-// //         )}
-// //       </div>
-// //     </section>
-
-// //     {/* Feature Products */}
-// //     <section className="snap-start h-screen">
-// //       <h2 className='text-3xl font-bold text-center mb-8'>Feature Products</h2>
-// //       <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4'>
-// //         {productList && productList.length > 0
-// //           ? productList.map(productItem => (
-// //               <ShoppingProductTile
-// //                 key={productItem.id}
-// //                 handleGetProductDetails={handleGetProductDetails}
-// //                 product={productItem}
-// //                 handleAddToCart={handleAddToCart}
-// //               />
-// //             ))
-// //           : null}
-// //       </div>
-// //     </section>
-
-// //     {/* Product Details Dialog */}
-// //     <ProductDetailsDialog
-// //       open={openDetailsDialog}
-// //       setOpen={setOpenDetailsDialog}
-// //       productDetails={productDetails}
-// //     />
-// //   </div>
-
-
-
-
-
-
-      
-//     )
 
  }
  export default ShoppingHome

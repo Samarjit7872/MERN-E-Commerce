@@ -15,7 +15,7 @@ import { useToast } from "@/components/ui/use-toast";
    const { toast } = useToast(); 
  const {cartItems} =useSelector(state=>state.shopCart)
  const {user} =useSelector((state)=>state.auth)
- //const { approvalURL } = useSelector(state => state.shopOrder || {})
+ 
 
  const [currentSelectedAddress,setCurrentSelectedAddress]=useState(null)
  const[isPaymentStat,setIsPaymentStart]= useState(false)  
@@ -85,20 +85,10 @@ if (cartItems.length === 0) {
 
   }
 
-  // dispatch(createNewOrder(orderData)).then((data)=>{
-  //   console.log(data)
-  //   if(data?.payload?.success){
-  //     setIsPaymentStart(true)
-
-  //   }else{
-  //     setIsPaymentStart(false)
-  //   }
-  // })
-
-  // after dispatch(createNewOrder(orderData))
+  
 dispatch(createNewOrder(orderData)).then((res) => {
   if (res?.payload?.success && res?.payload?.approvalURL) {
-    // Hard redirect to PayPal approval URL
+    
     window.location.href = res.payload.approvalURL;
   }
 });

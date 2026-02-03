@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 
 function UserCartWrapper ({cartItems,setOpenCartSheet}){
-// console.log("Rendering cartItems:", cartItems);
+
  const navigate = useNavigate();
 
     

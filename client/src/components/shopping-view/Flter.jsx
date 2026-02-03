@@ -32,12 +32,7 @@ function ProductFilter({filters,handleFilter}){
                       <Checkbox
                       checked={!!filters?.[keyItem]?.includes(option.id)}
                       
-                      // checked={
-                      //   filters && 
-                      //   Object.keys(filters).length > 0 && 
-                      //   filters[keyItem] && 
-                      //   filters[keyItem].indexOf(option.id)> -1
-                      // }
+                      
                       onCheckedChange={()=>handleFilter(keyItem,option.id)}/>
                       {option.label}
                 </Label>)

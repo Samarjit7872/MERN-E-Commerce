@@ -16,7 +16,7 @@ const OrderSchema = new mongoose.Schema({
     },
   ],
 
-  // rename to match your frontend (addressInfo)
+  
   addressInfo: {
     addressId: String,
     address: String,
@@ -26,7 +26,7 @@ const OrderSchema = new mongoose.Schema({
     notes: String,
   },
 
-  // TOP-LEVEL FIELDS (this is the main fix)
+  
   orderStatus: {
     type: String,
     enum: ["pending", "confirmed", "shipped", "delivered", "cancelled"],

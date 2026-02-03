@@ -30,15 +30,15 @@ const createOrder =async(req ,res )=>{
                         items : cartItems.map(item=>({
                             name: item.title,
                             sku : item.productId,
-                           // price : item.price.toFixed(2),
-                           price: Number(item.price).toFixed(2),   // ✅ safer if price is string/number
+                          
+                           price: Number(item.price).toFixed(2),  
 
                             currency : 'USD',
                             quantity : item.quantity
                         }))
                     },amount: {
                         currency : 'USD',
-                       // total : totalAmount.toFixed(2)
+                       
                        total : numericTotalAmount.toFixed(2)
 
                     },
@@ -106,7 +106,7 @@ const capturePayment = async (req, res) => {
     order.paymentId = paymentId;
     order.payerId = payerId;
 
-    // STOCK LOOP (use the fixed version you already pasted)
+   
     for (let item of order.cartItems) {
       const product = await Product.findById(item.productId);
 
@@ -141,7 +141,7 @@ const capturePayment = async (req, res) => {
       data: order,
     });
   } catch (e) {
-    console.error("capturePayment error:", e);   // <-- add this
+    console.error("capturePayment error:", e);   
     return res.status(500).json({
       success: false,
       message: "Some error occured",

@@ -24,31 +24,17 @@ function SearchProducts() {
 
 
 
-//    useEffect(()=>{
-//     if(keyword && keyword.trim() !== '' && keyword.trim().length > 3 ){
-//         setTimeout(()=>{
 
-//          setSearchParams(new URLSearchParams(`?keyword = ${keyword}`))
-//           dispatch(getSearchResults(keyword)) 
-
-//         },1000)
-//     }else{
-
-//         setSearchParams(new URLSearchParams(`?keyword = ${keyword}`))
-//         dispatch (resetSearchResults())
-//     }
-
-//    },[keyword])
 
 useEffect(() => {
   const cleanKeyword = keyword.trim();
 
   if (cleanKeyword && cleanKeyword.length > 3) {
     const delay = setTimeout(() => {
-      // set ?keyword=xxx in URL (no spaces)
+      
       setSearchParams({ keyword: cleanKeyword });
 
-      // pass object so thunk can build /api/shop/search?keyword=...
+      
       dispatch(getSearchResults({ keyword: cleanKeyword }));
     }, 500);
 
@@ -107,38 +93,12 @@ useEffect(() => {
         if(productDetails !== null) setOpenDetailsDialog(true)
     },[productDetails])
    
-//    return(
-// <div className="container mx-auto md:px-6 px-4 py-8">
 
-// <div className="flex justify-center mb-8">
-//     <Input  value = {keyword} name = " keyword" onChange = {(event)=>setKeyword(event.target.value)}className=" py-6"
-//         placeholder = "Search Products..."
-//     />
-// </div>
-
-// {
-//     !searchResults.length ? <h1 className="text-5xl font-extrabold" >noResult found</h1> : null
-// }
-//      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"> 
-     
-//      {
-//         searchResults.map(item=>
-//          <ShoppingProductTile 
-//          key={item._id || item.id}
-//          handleAddToCart= {handleAddToCart}
-//          product={item}
-//             handleGetProductDetails={handleGetProductDetails}
-//          />) 
-//      }
-//      </div>
-//      <ProductDetailsDialog open={openDetailsDialog} setOpen={setOpenDetailsDialog} productDetails={productDetails}/>
-// </div>
-//     )
 
 
   return (
     <div className="container mx-auto md:px-6 px-4 py-14">
-      {/* Sticky search bar */}
+      
       <div className="sticky top-0 z-20 bg-white pt-4 pb-6">
         <div className="flex justify-center">
           <Input
@@ -151,7 +111,7 @@ useEffect(() => {
         </div>
       </div>
 
-      {/* Results */}
+     
       {!searchResults.length ? (
         <h1 className="text-5xl font-extrabold mt-6">noResult found</h1>
       ) : null}

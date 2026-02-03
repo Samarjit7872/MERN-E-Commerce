@@ -7,14 +7,11 @@ import { Button } from "../ui/button"
 
 function AddressCard({addressInfo,handleDeleteAddress,handleEditAddress,setCurrentSelectedAddress,selectedId}) {
     return(
-        // <Card onClick={()=>setCurrentSelectedAddress  
+      
         // ? () => setCurrentSelectedAddress(addressInfo):null } 
-        // className={`cursor-pointer border-red-700 
-        // ${
-        // selectedId?.id ===addressInfo?._id 
+    
         // ? "border-red-900 border-[4px]" 
-        // : "border-black"}`
-        // }>
+        
         <Card
   onClick={() => setCurrentSelectedAddress && setCurrentSelectedAddress(addressInfo)}
   className={`cursor-pointer 

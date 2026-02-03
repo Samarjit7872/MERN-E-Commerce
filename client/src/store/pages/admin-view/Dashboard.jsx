@@ -13,25 +13,7 @@ const [uploadedImageURL,setUploadedImageURL]= useState("")
 const dispatch = useDispatch();
 const {featureImageList} = useSelector(state=>state.commonFeature)
 
-//  function handleUploadFeatureImage() {
-//     dispatchEvent(addFeatureImage(uploadedImageURL)).then((data)=>{
-//       if(data?.payload?.success){
-//         dispatch(getFeatureImage())
-//         setImageFile(null);
-//         setUploadedImageURL("")
-//       }
-//     })
-//  }
 
-//2  function handleUploadFeatureImage() {
-//   dispatch(addFeatureImage(uploadedImageURL)).then((data) => {
-//     if (data?.payload?.success) {
-//       dispatch(getFeatureImage());
-//       setImageFile(null);
-//       setUploadedImageURL("");
-//     }
-//   });
-// }
 
 function handleUploadFeatureImage() {
   console.log("Uploading feature image URL:", uploadedImageURL);

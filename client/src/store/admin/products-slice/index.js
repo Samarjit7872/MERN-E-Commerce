@@ -13,7 +13,7 @@ const initialState= {
 export const addNewProduct = createAsyncThunk(
   "/products/addnewproduct",
   async(formData) => {
-    // Build payload: Only send fields needed, as JSON
+  
     const payload = {
       image: formData.image,
       title: formData.title,
